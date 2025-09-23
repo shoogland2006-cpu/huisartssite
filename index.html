@@ -1,140 +1,235 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="nl">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Doctor Website</title>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Tandartspraktijk De Kroon</title>
+  <meta name="description" content="Professionele tandartspraktijk — moderne zorg, vriendelijke service en heldere tarieven." />
+
+  <!-- Basale styling (compact, professioneel, responsive) -->
   <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-      font-family: Arial, sans-serif;
+    :root{
+      --brand:#0b6d6b; /* diepe teal */
+      --accent:#f3c677; /* zachte accentkleur */
+      --bg:#f7f9fb;
+      --card:#ffffff;
+      --muted:#6b7280;
+      --radius:12px;
+      font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      color-scheme: light;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0;background:var(--bg);}
+    a{color:var(--brand);text-decoration:none}
+
+    header{background:linear-gradient(180deg,rgba(11,109,107,0.06),transparent);padding:20px 24px;display:flex;align-items:center;justify-content:space-between}
+    .brand{display:flex;align-items:center;gap:14px}
+    .logo{width:52px;height:52px;display:inline-grid;place-items:center;border-radius:10px;background:linear-gradient(180deg,var(--brand),#0a5251);color:#fff;font-weight:700}
+    nav{display:flex;gap:12px;align-items:center}
+    nav a{padding:8px 12px;border-radius:8px;font-weight:600}
+
+    main{max-width:1100px;margin:28px auto;padding:0 20px}
+    .hero{display:grid;grid-template-columns:1fr 420px;gap:28px;align-items:center}
+    .card{background:var(--card);border-radius:var(--radius);box-shadow:0 6px 18px rgba(12,18,22,0.06);padding:28px}
+    h1{margin:0 0 8px;font-size:28px}
+    p.lead{margin:0 0 16px;color:var(--muted)}
+
+    .cta{display:flex;gap:12px;margin-top:12px}
+    button.btn{background:var(--brand);color:#fff;border:0;padding:12px 16px;border-radius:10px;font-weight:700;cursor:pointer}
+    .btn.secondary{background:transparent;border:1px solid rgba(11,109,107,0.12);color:var(--brand);font-weight:600}
+
+    .services{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:20px}
+    .service{padding:16px;border-radius:10px;background:linear-gradient(180deg,#fff,#fbfdfe);border:1px solid rgba(11,109,107,0.04)}
+    .service h3{margin:8px 0 6px;font-size:16px}
+    .service p{margin:0;color:var(--muted);font-size:14px}
+
+    .right-card{display:flex;flex-direction:column;gap:14px}
+    .phone{font-size:20px;font-weight:700}
+    .opening{font-size:14px;color:var(--muted)}
+
+    .about{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:22px}
+
+    footer{max-width:1100px;margin:28px auto;padding:18px 20px;color:var(--muted);display:flex;justify-content:space-between;align-items:center}
+
+    /* responsive */
+    @media (max-width:980px){
+      .hero{grid-template-columns:1fr}
+      .services{grid-template-columns:repeat(2,1fr)}
+      .about{grid-template-columns:1fr}
+    }
+    @media (max-width:520px){
+      nav{display:none}
+      .services{grid-template-columns:1fr}
+      .logo{width:44px;height:44px}
+      h1{font-size:22px}
     }
 
-    body {
-      line-height: 1.6;
-    }
+    /* small form */
+    form fieldset{border:0;padding:0;margin:0}
+    label{display:block;font-size:13px;margin-bottom:6px;color:var(--muted)}
+    input,textarea,select{width:100%;padding:10px;border-radius:8px;border:1px solid #e6eef0;background:#fff}
+    input[type="submit"]{cursor:pointer}
 
-    header {
-      background: #0077b6;
-      color: #fff;
-      padding: 20px 0;
-      text-align: center;
-    }
-
-    header h1 {
-      margin-bottom: 10px;
-    }
-
-    nav a {
-      color: #fff;
-      margin: 0 15px;
-      text-decoration: none;
-      font-weight: bold;
-    }
-
-    section {
-      padding: 40px 20px;
-      text-align: center;
-    }
-
-    .about, .services, .contact {
-      max-width: 800px;
-      margin: auto;
-    }
-
-    .services ul {
-      list-style: none;
-    }
-
-    .services li {
-      background: #e0f7fa;
-      margin: 10px 0;
-      padding: 15px;
-      border-radius: 5px;
-    }
-
-    form {
-      display: flex;
-      flex-direction: column;
-      gap: 15px;
-    }
-
-    input, textarea {
-      padding: 10px;
-      border: 1px solid #ccc;
-      border-radius: 5px;
-    }
-
-    button {
-      background: #0077b6;
-      color: white;
-      border: none;
-      padding: 10px;
-      border-radius: 5px;
-      cursor: pointer;
-    }
-
-    button:hover {
-      background: #005f87;
-    }
-
-    footer {
-      background: #023e8a;
-      color: white;
-      text-align: center;
-      padding: 15px 0;
-      margin-top: 20px;
-    }
+    .muted{color:var(--muted)}
   </style>
 </head>
 <body>
-
   <header>
-    <h1>Dr. Smith's Clinic</h1>
-    <nav>
-      <a href="#about">About</a>
-      <a href="#services">Services</a>
+    <div class="brand">
+      <div class="logo">TK</div>
+      <div>
+        <div style="font-weight:700">Tandartspraktijk De Kroon</div>
+        <div style="font-size:12px;color:var(--muted)">Persoonlijke, moderne tandheelkunde</div>
+      </div>
+    </div>
+    <nav aria-label="Hoofdnavigatie">
+      <a href="#diensten">Diensten</a>
+      <a href="#over">Over ons</a>
       <a href="#contact">Contact</a>
     </nav>
   </header>
 
-  <section id="about" class="about">
-    <h2>About Us</h2>
-    <p>Welcome to Dr. Smith’s Clinic. We provide trusted healthcare services with a patient-first approach. Your health is our priority.</p>
-  </section>
+  <main>
+    <section class="hero">
+      <div class="card">
+        <h1>Een vriendelijke tandarts, dichtbij.</h1>
+        <p class="lead">Wij bieden moderne tandheelkundige zorg in een ontspannen sfeer — voor gezinnen en volwassenen. Preventie, cosmetiek en noodbehandelingen met aandacht voor comfort.</p>
 
-  <section id="services" class="services">
-    <h2>Our Services</h2>
-    <ul>
-      <li>General Checkups</li>
-      <li>Pediatrics</li>
-      <li>Cardiology Consultation</li>
-      <li>Emergency Care</li>
-    </ul>
-  </section>
+        <div class="services" id="diensten" aria-label="Onze diensten">
+          <article class="service">
+            <strong>Periodieke controles</strong>
+            <h3>Controle & mondhygiëne</h3>
+            <p>Preventieve controles, poetsinstructies en professionele reiniging.</p>
+          </article>
 
-  <section id="contact" class="contact">
-    <h2>Contact Us</h2>
-    <form>
-      <input type="text" placeholder="Your Name" required>
-      <input type="email" placeholder="Your Email" required>
-      <textarea rows="4" placeholder="Your Message" required></textarea>
-      <button type="submit">Send</button>
-    </form>
-  </section>
+          <article class="service">
+            <strong>Vullingen & restauraties</strong>
+            <h3>Esthetische vullingen</h3>
+            <p>Subtiele composietvullingen met aandacht voor kleur en vorm.</p>
+          </article>
+
+          <article class="service">
+            <strong>Facings & bleken</strong>
+            <h3>Cosmetische tandheelkunde</h3>
+            <p>Bleken, facings en gladde, natuurlijke resultaten.</p>
+          </article>
+        </div>
+
+        <div style="margin-top:18px;display:flex;gap:12px" class="cta">
+          <button class="btn" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Afspraak maken</button>
+          <a class="btn secondary" href="#over">Meer over ons</a>
+        </div>
+      </div>
+
+      <aside class="right-card">
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <div>
+              <div class="phone">+31 20 123 4567</div>
+              <div class="opening">Ma-Vr 08:00–17:00 · Spoed buiten openingstijd: 06:00–22:00</div>
+            </div>
+            <div style="text-align:right">
+              <div style="font-size:12px;color:var(--muted)">Locatie</div>
+              <div style="font-weight:700">Amsterdam-Zuid</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <strong>Onze werkwijze</strong>
+          <p class="muted" style="margin-top:8px">We starten met een intake en maken samen een behandelplan. Transparante kosten en behandeling in begrijpelijke taal.</p>
+        </div>
+
+        <div class="card">
+          <strong>Verzekering & tarieven</strong>
+          <p class="muted">Wij werken met de meeste zorgverzekeraars en bieden duidelijke prijsindicaties vooraf.</p>
+        </div>
+      </aside>
+    </section>
+
+    <section class="about" id="over">
+      <div class="card">
+        <h2>Over Tandartspraktijk De Kroon</h2>
+        <p class="muted">Sinds 2008 staan wij voor kwaliteit en een persoonlijke benadering. Ons team bestaat uit twee tandartsen, een mondhygiëniste en ondersteunend personeel. Wij geloven in preventie en heldere uitleg — zodat u met een gerust gevoel in de behandelstoel zit.</p>
+        <ul style="margin-top:12px;color:var(--muted)">
+          <li>Moderne apparatuur (digitale röntgen, intra-orale camera)</li>
+          <li>Kindvriendelijke behandelruimte</li>
+          <li>Nadruk op pijnvrije behandeling en angstgedrag</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h2>Praktische informatie</h2>
+        <p class="muted"><strong>Adres:</strong> Beethovenstraat 12, 1077 WG Amsterdam</p>
+        <p class="muted"><strong>Parkeren:</strong> Betaald parkeren in de straat of nabijgelegen garage.</p>
+        <p class="muted"><strong>Openbaar vervoer:</strong> Tram 3 en 5 stoppen op 5 min lopen.</p>
+
+        <details>
+          <summary style="cursor:pointer; font-weight:600">Kort formulier — afspraak aanvragen</summary>
+          <form id="contact-form" style="margin-top:12px" onsubmit="handleSubmit(event)">
+            <fieldset>
+              <label for="naam">Naam</label>
+              <input id="naam" name="naam" required placeholder="Voornaam Achternaam" />
+
+              <label for="telefoon" style="margin-top:10px">Telefoon</label>
+              <input id="telefoon" name="telefoon" required placeholder="06 1234 5678" />
+
+              <label for="datum" style="margin-top:10px">Gewenste datum</label>
+              <input id="datum" name="datum" type="date" />
+
+              <label for="bericht" style="margin-top:10px">Korte omschrijving</label>
+              <textarea id="bericht" name="bericht" rows="3" placeholder="Bijv. controle / kiespijn"></textarea>
+
+              <input type="submit" value="Verstuur aanvraag" style="margin-top:10px;padding:10px;border-radius:8px;background:var(--brand);color:#fff;border:0;font-weight:700" />
+            </fieldset>
+          </form>
+        </details>
+
+      </div>
+    </section>
+
+    <section style="margin-top:22px">
+      <div class="card">
+        <h2 id="contact">Contact</h2>
+        <p class="muted">Vul het formulier hierboven in of bel ons direct voor spoed. Hieronder een kleine plattegrond (voorbeeld).</p>
+        <div style="margin-top:10px;border-radius:10px;overflow:hidden;border:1px solid #e9f0f0">
+          <!-- eenvoudige map-placeholder (vervang later door embedded Google Maps) -->
+          <div style="padding:24px;text-align:center;background:linear-gradient(180deg,#fdfdfd,#fbfdfe)">
+            <svg width="120" height="100" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2c-3.866 0-7 3.134-7 7 0 5.25 7 13 7 13s7-7.75 7-13c0-3.866-3.134-7-7-7zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z" fill="currentColor"/></svg>
+            <div style="font-weight:700;margin-top:8px">Beethovenstraat 12</div>
+            <div style="color:var(--muted);font-size:13px">Amsterdam-Zuid</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
 
   <footer>
-    <p>© 2025 Dr. Smith’s Clinic. All rights reserved.</p>
+    <div>&copy; <span id="year"></span> Tandartspraktijk De Kroon — Alle rechten voorbehouden</div>
+    <div style="display:flex;gap:12px"><a href="#">Privacy</a><a href="#">Voorwaarden</a></div>
   </footer>
 
   <!-- Zapier Chatbot Embed -->
-  <script async type="module" src="https://interfaces.zapier.com/assets/web-components/zapier-interfaces/zapier-interfaces.esm.js"></script>
-  <zapier-interfaces-chatbot-embed 
-    is-popup="true" 
-    chatbot-id="cmfvdbxqo002n11aa594oaky8">
-  </zapier-interfaces-chatbot-embed>
+  <script async type='module' src='https://interfaces.zapier.com/assets/web-components/zapier-interfaces/zapier-interfaces.esm.js'></script>
+  <zapier-interfaces-chatbot-embed is-popup='true' chatbot-id='cmfwcpx9y000e1co8h45d2u6c'></zapier-interfaces-chatbot-embed>
 
+  <script>
+    // kleine interactieve nods: jaar + formulier fallback
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    function handleSubmit(e){
+      e.preventDefault();
+      const naam = document.getElementById('naam').value;
+      const telefoon = document.getElementById('telefoon').value;
+      const datum = document.getElementById('datum').value;
+      const bericht = document.getElementById('bericht').value;
+
+      // eenvoudige fallback: open default mailclient met samenvatting
+      const subject = encodeURIComponent('Afspraak aanvraag - ' + naam);
+      const body = encodeURIComponent(`Naam: ${naam}\nTelefoon: ${telefoon}\nGewenste datum: ${datum}\nBericht: ${bericht}`);
+      window.location.href = `mailto:info@tandartskroon.nl?subject=${subject}&body=${body}`;
+    }
+  </script>
 </body>
 </html>
